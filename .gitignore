@@ -1,0 +1,10 @@
+# Archivos de base de datos 
+*.db
+*.sqlite3
+
+# Carpetas de caché de Python 
+__pycache__/
+*.pyc
+
+# Variables de entorno o claves 
+.env

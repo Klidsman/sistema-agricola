@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bitácora de Auditoría</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="text-danger mb-4">🛡️ Bitácora de Seguridad del Sistema</h2>
+        <a href="/" class="btn btn-secondary mb-3">Volver al Inicio</a>
+        
+        <div class="card shadow">
+            <div class="card-body">
+                <table class="table table-hover table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Fecha/Hora</th>
+                            <th>Tabla</th>
+                            <th>Acción</th>
+                            <th>Detalle del Evento</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in logs %}
+                        <tr>
+                            <td>{{ log['fecha'] }}</td>
+                            <td class="fw-bold">{{ log['tabla_afectada']|upper }}</td>
+                            <td>
+                                {% if log['accion'] == 'DELETE' %}
+                                    <span class="badge bg-danger">ELIMINACIÓN</span>
+                                {% elif log['accion'] == 'UPDATE' %}
+                                    <span class="badge bg-warning text-dark">MODIFICACIÓN</span>
+                                {% else %}
+                                    <span class="badge bg-success">CREACIÓN</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ log['descripcion'] }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4">El sistema está limpio. No hay eventos registrados.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
